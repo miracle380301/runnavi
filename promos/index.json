@@ -1,0 +1,15 @@
+{
+  "banners": [
+    {
+      "id": "vital-gel-2026-12",
+      "slot": "runSummary",
+      "image": "vital-gel-2026-12.png",
+      "url": "https://vsol.co.kr/?utm_source=runnavi&utm_medium=app_banner&utm_campaign=vital_gel_2026_12&utm_content=run_summary",
+      "countries": ["KOR"],
+      "start": "2026-11-27",
+      "end": "2026-12-31",
+      "minDistanceMeters": 0,
+      "alt": "바이탈솔루션 전해질 150mg 에너지젤 광고"
+    }
+  ]
+}
