@@ -39,9 +39,9 @@
 
   <section id="ko" lang="ko">
     <h1>RunNavi 개인정보처리방침</h1>
-    <p class="effective">시행일: 2026년 11월 14일 (앱 버전 1.6부터)</p>
+    <p class="effective">시행일: 2026년 12월 5일 (앱 버전 1.7부터)</p>
 
-    <p class="notice"><strong>요약:</strong> RunNavi는 개인정보를 수집하지 않습니다. 러닝 기록, 위치 경로, 사진, 메모는 사용자의 기기에만 저장되며 RunNavi가 운영하는 서버로 전송되지 않습니다. 회원 가입, 광고, 추적, 인앱 결제가 없습니다.</p>
+    <p class="notice"><strong>요약:</strong> RunNavi는 사용자를 알아볼 수 있는 정보를 수집하지 않습니다. 러닝 기록, 위치 경로, 사진, 메모는 사용자의 기기에만 저장되며 RunNavi가 운영하는 서버로 전송되지 않습니다. 1.7부터는 준비 중인 훈련 프로그램을 얼마나 원하는지 알기 위해 <strong>누구의 것인지 알 수 없는 숫자</strong>(날짜·프로그램·단계)만 셉니다. 회원 가입, 추적, 인앱 결제가 없습니다. 러닝 요약 화면에 “광고” 표시가 붙은 배너가 나올 수 있지만, 광고주에게 사용자 정보를 넘기지 않습니다.</p>
 
     <h2>1. 적용 범위와 계정</h2>
     <p>이 방침은 iPhone용 RunNavi 앱과 Apple Watch 앱, 그리고 앱이 내려받는 추천 코스·지도 데이터 배포 페이지에 적용됩니다. RunNavi는 회원 계정을 만들지 않으며 이름, 이메일 주소, 전화번호를 받지 않습니다.</p>
@@ -51,6 +51,8 @@
       <li>러닝 날짜, 시간, 거리, 페이스, 심박수, 케이던스, GPS 경로, 스플릿 및 음성 안내 기록</li>
       <li>사용자가 기록에 추가한 제목, 메모 및 사진</li>
       <li>저장한 코스(GPX), 직접 입력하거나 FIT 파일에서 가져온 기록, 앱 설정</li>
+      <li>Min School 훈련 시작일과 진행 상황, 하프·풀 프로그램 알림 신청 여부</li>
+      <li>달리는 중 앱이 꺼져도 이어 달릴 수 있도록 10초마다 저장하는 진행 중 기록(러닝을 마치면 지움)</li>
     </ul>
     <p>Apple Watch에서 기록한 러닝은 Apple의 기기 간 연결(WatchConnectivity)로 사용자의 iPhone에만 옮겨집니다. 앱에서 기록을 삭제하거나 앱을 삭제하면 앱에 저장된 정보가 삭제됩니다. 사진 앱에 저장한 공유 이미지·리캡 영상이나 파일 앱으로 내보낸 파일은 해당 위치에서 직접 삭제해야 합니다.</p>
 
@@ -64,27 +66,40 @@
       <li>GitHub Pages: 추천 코스 목록·GPX·코스 사진, 모양 러닝과 근처 러닝길에 쓰는 지도 길 조각(OpenStreetMap 데이터) 배포</li>
       <li>OpenStreetMap Overpass 공개 서버: 길 조각이 준비되지 않은 지역의 길·하천·해안선 조회</li>
       <li>OpenTopoData: 코스 고도 조회</li>
+      <li>한국관광공사 TourAPI(공공데이터포털): K-Vibe 경주 테마에서 코스 주변 관광지·음식점 정보 조회. 사용자의 현재 위치가 아니라 경주 코스의 고정된 좌표와 검색어만 보냅니다.</li>
+      <li>GitHub Pages: 이벤트 탭 목록과 러닝 요약 배너 이미지 배포</li>
+    </ul>
+    <p>배너와 K-Vibe 표시 여부를 정할 때 쓰는 App Store 국가·기기 지역 설정은 기기 안에서만 확인하며 어디에도 보내지 않습니다.</p>
+
+    <h2>5. 익명 이용 통계(Min School 관심 수)</h2>
+    <p>이벤트 탭에서 아직 열리지 않은 하프·풀 훈련 프로그램 카드를 보거나 누르거나 알림을 신청하면, 그 사실이 숫자 하나로 RunNavi가 운영하는 서버(Cloudflare Workers)에 기록됩니다.</p>
+    <ul>
+      <li>보내는 값: 날짜, 프로그램(하프·풀), 단계(보기·누르기·신청). 같은 기기에서는 하루에 한 번만 셉니다.</li>
+      <li>보내지 않는 값: 이름, 계정, 기기 ID, 광고 ID, 위치, 러닝 기록</li>
+      <li>서버에는 날짜별 합계 숫자만 남으며, 특정 사람이나 기기와 연결할 수 없습니다. 요청을 처리하는 과정에서 Cloudflare가 IP 주소를 다룰 수 있지만 RunNavi는 IP 주소를 저장하지 않습니다.</li>
+      <li>목적: 어떤 훈련 프로그램을 먼저 만들지 판단하기 위한 분석. 광고나 추적에는 쓰지 않습니다.</li>
+      <li>보관: 프로그램 출시 여부를 정하는 데 필요한 기간 동안, 최대 1년 보관한 뒤 지웁니다.</li>
     </ul>
 
-    <h2>5. 공유</h2>
+    <h2>6. 공유</h2>
     <p>공유 카드, 리캡 영상, 코스 제안 파일은 사용자가 직접 iOS 공유 시트를 열어 보낼 곳을 선택했을 때만 공유됩니다. 앱이 자동으로 업로드하지 않습니다.</p>
 
-    <h2>6. 결제·광고·추적</h2>
-    <p>RunNavi 1.6은 모든 기능이 무료이며 인앱 결제, 구독, 광고가 없습니다. 사용자를 추적하거나 데이터를 판매하지 않습니다.</p>
+    <h2>7. 결제·광고·추적</h2>
+    <p>RunNavi는 모든 기능이 무료이며 인앱 결제와 구독이 없습니다. 러닝 요약 화면에 “광고” 표시가 붙은 배너가 하나 나올 수 있습니다. 배너 이미지는 앱이 GitHub Pages에서 받아 보여주며, 광고 네트워크나 광고 SDK를 쓰지 않고 광고주에게 사용자 정보를 보내지 않습니다. 배너를 누르면 광고주의 웹페이지가 열리며, 그 페이지에서의 정보 처리는 광고주의 방침을 따릅니다. 배너는 코스 추천 순서에 영향을 주지 않습니다. RunNavi는 사용자를 추적하거나 데이터를 판매하지 않습니다.</p>
 
-    <h2>7. 이전 버전에서 보낸 코스 제안</h2>
+    <h2>8. 이전 버전에서 보낸 코스 제안</h2>
     <p>1.5 이전 버전의 "코스 제안 보내기"로 이미 보낸 제안의 삭제나 공개 철회를 원하면 접수번호와 함께 아래 이메일로 요청해 주세요. 1.6부터는 이 전송 기능이 없습니다.</p>
 
-    <h2>8. 문의와 방침 변경</h2>
+    <h2>9. 문의와 방침 변경</h2>
     <p>개인정보 관련 문의: <a href="mailto:miracle380301@gmail.com">miracle380301@gmail.com</a></p>
     <p>처리 방식이 달라지면 이 페이지의 시행일과 내용을 갱신합니다.</p>
   </section>
 
   <section id="en" lang="en">
     <h1>RunNavi Privacy Policy</h1>
-    <p class="effective">Effective: November 14, 2026 (app version 1.6 and later)</p>
+    <p class="effective">Effective: December 5, 2026 (app version 1.7 and later)</p>
 
-    <p class="notice"><strong>Summary:</strong> RunNavi does not collect personal data. Run records, location tracks, photos, and notes are stored only on your device and are never sent to a server operated by RunNavi. There are no accounts, ads, tracking, or in-app purchases.</p>
+    <p class="notice"><strong>Summary:</strong> RunNavi does not collect data that identifies you. Run records, location tracks, photos, and notes are stored only on your device and are never sent to a server operated by RunNavi. From version 1.7, to learn how much people want upcoming training programs, RunNavi counts <strong>anonymous numbers only</strong> (date, program, step). There are no accounts, tracking, or in-app purchases. The run summary may show one banner labeled as an advertisement, but no user data is passed to advertisers.</p>
 
     <h2>1. Scope and accounts</h2>
     <p>This policy applies to the RunNavi iPhone app, the Apple Watch app, and the pages that deliver recommended courses and map data to the app. RunNavi does not create accounts and does not ask for your name, email address, or phone number.</p>
@@ -94,6 +109,8 @@
       <li>Run date, time, distance, pace, heart rate, cadence, GPS track, splits, and voice-guidance history</li>
       <li>Titles, notes, and photos you add to a run</li>
       <li>Saved courses (GPX), runs you enter manually or import from FIT files, and app settings</li>
+      <li>Min School start date and progress, and whether you asked to be notified about the half or full marathon programs</li>
+      <li>An in-progress copy of the current run, saved every 10 seconds so you can continue if the app closes (deleted when the run ends)</li>
     </ul>
     <p>Runs recorded on Apple Watch are transferred only to your iPhone using Apple's device-to-device connection (WatchConnectivity). Deleting a run or the app removes the data stored in the app. Images or recap videos saved to Photos and files exported to the Files app must be deleted from those locations.</p>
 
@@ -107,27 +124,40 @@
       <li>GitHub Pages: delivery of recommended course lists, GPX files, course photos, and the map tiles (OpenStreetMap data) used by Shape Run and Nearby Paths</li>
       <li>OpenStreetMap Overpass public servers: paths, rivers, and coastlines for areas without pre-built map tiles</li>
       <li>OpenTopoData: course elevation</li>
+      <li>Korea Tourism Organization TourAPI (Public Data Portal): attractions and restaurants around the K-Vibe Gyeongju courses. Only the fixed coordinates of the Gyeongju courses and search keywords are sent, not your current location.</li>
+      <li>GitHub Pages: the Events tab list and run summary banner images</li>
+    </ul>
+    <p>The App Store country and device region used to decide whether to show the banner and K-Vibe are checked only on your device and are not sent anywhere.</p>
+
+    <h2>5. Anonymous usage counts (Min School interest)</h2>
+    <p>When you view or tap a not-yet-available half or full marathon training program card in the Events tab, or ask to be notified, that event is recorded as a single count on a server operated by RunNavi (Cloudflare Workers).</p>
+    <ul>
+      <li>Sent: the date, the program (half or full), and the step (view, tap, or sign-up). Each device is counted at most once per day.</li>
+      <li>Not sent: name, account, device ID, advertising ID, location, or run records.</li>
+      <li>The server keeps only daily totals, which cannot be linked to any person or device. Cloudflare may handle IP addresses while processing requests, but RunNavi does not store them.</li>
+      <li>Purpose: analytics to decide which training program to build next. Never used for advertising or tracking.</li>
+      <li>Retention: kept only as long as needed to decide on the programs, for at most one year, then deleted.</li>
     </ul>
 
-    <h2>5. Sharing</h2>
+    <h2>6. Sharing</h2>
     <p>Share cards, recap videos, and course suggestion files are shared only when you open the iOS share sheet and choose a destination yourself. The app never uploads them automatically.</p>
 
-    <h2>6. Payments, ads, and tracking</h2>
-    <p>Every feature of RunNavi 1.6 is free. There are no in-app purchases, subscriptions, or ads. RunNavi does not track you or sell data.</p>
+    <h2>7. Payments, ads, and tracking</h2>
+    <p>Every feature of RunNavi is free. There are no in-app purchases or subscriptions. The run summary may show one banner labeled as an advertisement. The app downloads the banner image from GitHub Pages; no ad network or ad SDK is used, and no user data is sent to advertisers. Tapping the banner opens the advertiser's web page, where the advertiser's own policy applies. Banners never affect course recommendations. RunNavi does not track you or sell data.</p>
 
-    <h2>7. Course proposals sent from earlier versions</h2>
+    <h2>8. Course proposals sent from earlier versions</h2>
     <p>If you sent a course proposal with "Submit Course Proposal" in version 1.5 or earlier and want it deleted or unpublished, email us with its receipt number. This sending feature no longer exists from version 1.6.</p>
 
-    <h2>8. Contact and changes</h2>
+    <h2>9. Contact and changes</h2>
     <p>Privacy questions: <a href="mailto:miracle380301@gmail.com">miracle380301@gmail.com</a></p>
     <p>If our practices change, we will update the effective date and contents of this page.</p>
   </section>
 
   <section id="ja" lang="ja">
     <h1>RunNavi プライバシーポリシー</h1>
-    <p class="effective">施行日：2026年11月14日（アプリバージョン1.6以降）</p>
+    <p class="effective">施行日：2026年12月5日（アプリバージョン1.7以降）</p>
 
-    <p class="notice"><strong>概要：</strong>RunNaviは個人データを収集しません。ランニング記録、位置の軌跡、写真、メモはお使いの端末にのみ保存され、RunNaviが運営するサーバーへ送信されることはありません。アカウント登録、広告、トラッキング、アプリ内課金はありません。</p>
+    <p class="notice"><strong>概要：</strong>RunNaviは利用者を特定できる情報を収集しません。ランニング記録、位置の軌跡、写真、メモはお使いの端末にのみ保存され、RunNaviが運営するサーバーへ送信されることはありません。バージョン1.7からは、準備中のトレーニングプログラムへの関心を知るため、<strong>誰のものか分からない数値のみ</strong>（日付・プログラム・段階）を数えます。アカウント登録、トラッキング、アプリ内課金はありません。ランニングの概要画面に「広告」と表示されたバナーが出ることがありますが、広告主に利用者の情報を渡すことはありません。</p>
 
     <h2>1. 適用範囲とアカウント</h2>
     <p>本ポリシーは、iPhone用RunNaviアプリ、Apple Watchアプリ、およびアプリが取得するおすすめコース・地図データの配信ページに適用されます。RunNaviはアカウントを作成せず、氏名、メールアドレス、電話番号を受け取りません。</p>
@@ -137,6 +167,8 @@
       <li>ランニングの日時、距離、ペース、心拍数、ケイデンス、GPS軌跡、スプリット、音声案内の履歴</li>
       <li>記録に追加したタイトル、メモ、写真</li>
       <li>保存したコース（GPX）、手入力またはFITファイルから読み込んだ記録、アプリの設定</li>
+      <li>Min Schoolの開始日と進捗、ハーフ・フルプログラムのお知らせ申し込みの有無</li>
+      <li>ラン中にアプリが終了しても続けられるよう10秒ごとに保存する進行中の記録（ラン終了時に削除）</li>
     </ul>
     <p>Apple Watchで記録したランニングは、Appleの端末間接続（WatchConnectivity）でお使いのiPhoneにのみ転送されます。アプリで記録を削除するか、アプリを削除すると、アプリ内のデータは削除されます。写真アプリに保存した共有画像・リキャップ動画や、ファイルアプリに書き出したファイルは、それぞれの場所で削除してください。</p>
 
@@ -150,18 +182,31 @@
       <li>GitHub Pages：おすすめコース一覧・GPX・コース写真、シェイプランと「近くのランニング道」で使う地図タイル（OpenStreetMapデータ）の配信</li>
       <li>OpenStreetMap Overpass公開サーバー：地図タイルが用意されていない地域の道・川・海岸線の取得</li>
       <li>OpenTopoData：コースの標高取得</li>
+      <li>韓国観光公社TourAPI（公共データポータル）：K-Vibe慶州テーマのコース周辺の観光地・飲食店情報の取得。現在地ではなく、慶州コースの固定座標と検索語のみを送信します。</li>
+      <li>GitHub Pages：イベントタブの一覧とランニング概要のバナー画像の配信</li>
+    </ul>
+    <p>バナーやK-Vibeの表示判断に使うApp Storeの国・端末の地域設定は端末内でのみ確認し、どこにも送信しません。</p>
+
+    <h2>5. 匿名の利用統計（Min Schoolへの関心数）</h2>
+    <p>イベントタブで公開前のハーフ・フルマラソンのトレーニングプログラムのカードを表示・タップした場合、またはお知らせを申し込んだ場合、その事実がRunNaviの運営するサーバー（Cloudflare Workers）に数値として1件記録されます。</p>
+    <ul>
+      <li>送信する値：日付、プログラム（ハーフ・フル）、段階（表示・タップ・申し込み）。同じ端末からは1日1回のみ数えます。</li>
+      <li>送信しない値：氏名、アカウント、端末ID、広告ID、位置情報、ランニング記録</li>
+      <li>サーバーには日付ごとの合計値のみが残り、特定の人や端末と結び付けることはできません。リクエスト処理の過程でCloudflareがIPアドレスを扱う場合がありますが、RunNaviはIPアドレスを保存しません。</li>
+      <li>目的：どのトレーニングプログラムを先に作るかを判断するための分析。広告やトラッキングには使用しません。</li>
+      <li>保存期間：プログラム公開の判断に必要な期間、最長1年間保存した後に削除します。</li>
     </ul>
 
-    <h2>5. 共有</h2>
+    <h2>6. 共有</h2>
     <p>共有カード、リキャップ動画、コース提案ファイルは、ユーザーがiOSの共有シートを開いて送信先を選んだときにのみ共有されます。アプリが自動でアップロードすることはありません。</p>
 
-    <h2>6. 課金・広告・トラッキング</h2>
-    <p>RunNavi 1.6はすべての機能が無料で、アプリ内課金、サブスクリプション、広告はありません。ユーザーのトラッキングやデータの販売は行いません。</p>
+    <h2>7. 課金・広告・トラッキング</h2>
+    <p>RunNaviはすべての機能が無料で、アプリ内課金やサブスクリプションはありません。ランニングの概要画面に「広告」と表示されたバナーが1つ出ることがあります。バナー画像はアプリがGitHub Pagesから取得して表示し、広告ネットワークや広告SDKは使用せず、広告主に利用者の情報を送信しません。バナーをタップすると広告主のウェブページが開き、そのページでの情報の取り扱いは広告主のポリシーに従います。バナーがコースのおすすめ順に影響することはありません。ユーザーのトラッキングやデータの販売は行いません。</p>
 
-    <h2>7. 以前のバージョンで送信したコース提案</h2>
+    <h2>8. 以前のバージョンで送信したコース提案</h2>
     <p>バージョン1.5以前の「コース提案を送る」で送信した提案の削除や公開取り下げをご希望の場合は、受付番号を添えて下記までメールでご連絡ください。バージョン1.6以降、この送信機能はありません。</p>
 
-    <h2>8. お問い合わせと変更</h2>
+    <h2>9. お問い合わせと変更</h2>
     <p>プライバシーに関するお問い合わせ：<a href="mailto:miracle380301@gmail.com">miracle380301@gmail.com</a></p>
     <p>取り扱いが変わる場合は、このページの施行日と内容を更新します。</p>
   </section>
